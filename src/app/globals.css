@@ -1,0 +1,5 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body { @apply bg-perle text-marine antialiased; font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+.btn { @apply rounded-xl bg-marine px-5 py-3 font-semibold text-white transition hover:bg-[#143a68] disabled:opacity-50; }
+.champ { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-or focus:ring-2 focus:ring-or/30; }
+.carte { @apply rounded-2xl bg-white p-6 shadow-doux; }
