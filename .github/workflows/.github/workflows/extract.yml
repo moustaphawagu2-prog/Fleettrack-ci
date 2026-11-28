@@ -1,0 +1,27 @@
+
+name: Extract FleetTrack project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p extracted
+          unzip -q fleettrack-ci-etape7.zip -d extracted
+          cp -a extracted/fleettrack-ci/. .
+          rm -rf extracted
+
+      - name: Save extracted files
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Extract FleetTrack CI project files"
